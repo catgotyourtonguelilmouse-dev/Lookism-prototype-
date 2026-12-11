@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#10131d" />
+    <title>Lookism Prototype — Unofficial Demo</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="loading"><div class="loader"></div><span>Preparing the district...</span></div>
+      <canvas id="game"></canvas>
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">LP</span><div><strong>LOOKISM PROTOTYPE</strong><small>UNOFFICIAL GAME CONCEPT</small></div></div>
+        <div class="top-actions"><span id="fps">-- FPS</span><button id="settingsBtn" class="glass-btn">⚙ Settings</button></div>
+      </header>
+      <section class="hud">
+        <div class="player-card glass">
+          <div class="avatar">F</div><div class="player-info"><strong>ROOKIE FIGHTER</strong><small>TRAINING DISTRICT · DAY 01</small>
+            <label>HEALTH <span id="healthText">100 / 100</span></label><div class="meter"><i id="healthBar"></i></div>
+            <label>STAMINA <span id="staminaText">100 / 100</span></label><div class="meter stamina"><i id="staminaBar"></i></div>
+          </div>
+        </div>
+        <div class="objective glass"><small>CURRENT OBJECTIVE</small><strong>Defeat both opponents</strong><span>Train your movement, guard and attacks.</span></div>
+        <div class="enemy-panel glass hidden" id="enemyPanel"><small>OPPONENT</small><strong>TRAINING FIGHTER</strong><label><span id="enemyText">100 / 100</span></label><div class="meter"><i id="enemyBar"></i></div></div>
+      </section>
+      <div class="hint glass" id="hint">WASD move · Mouse drag camera · Space jump · Shift sprint · J attack · K block · L dodge</div>
+      <div class="mobile-controls" id="mobileControls">
+        <div class="stick-zone" id="stickZone"><div class="stick" id="stick"></div></div>
+        <div class="mobile-actions"><button data-action="attack">HIT</button><button data-action="block">GUARD</button><button data-action="dodge">DODGE</button><button data-action="jump">JUMP</button></div>
+      </div>
+      <div class="progress-count glass">DEFEATED <strong id="defeatedText">0</strong> / 2</div>
+      <div id="toast" role="status"></div>
+      <div class="modal hidden" id="settings">
+        <div class="modal-card glass"><button class="close" id="closeSettings">×</button><h2>Settings</h2><p>Adjust the prototype for your device.</p>
+          <label for="quality">Graphics quality</label><select id="quality"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low (Android friendly)</option></select>
+          <label class="check"><input type="checkbox" id="shadows" checked /> Soft shadows</label>
+          <button id="resume" class="primary">Resume game</button>
+        </div>
+      </div>
+      <div class="crosshair" id="crosshair"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
